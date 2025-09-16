@@ -1,0 +1,141 @@
+
+{% load static %}
+
+     <!DOCTYPE html>
+     <html lang="en">
+     
+     <head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Friendspot Sign Up</title>
+         <style>
+             body {
+                 margin: 0;
+                 padding: 0;
+                 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                 background-color: rgb(4, 79, 191);
+                 height: 100vh;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+             }
+     
+             .container {
+                 display: flex;
+                 width: 800px;
+                 background-color: #ffffff;
+                 border-radius: 15px;
+                 box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+                 overflow: hidden;
+             }
+     
+             .image-container {
+                 width: 55%;
+                 background-image: url('https://via.placeholder.com/400x600'); /* Replace with your image */
+                 background-size: cover;
+                 background-position: center;
+             }
+     
+             .signIn-container {
+                 width: 55%;
+                 padding: 50px;
+                 display: flex;
+                 flex-direction: column;
+                 justify-content: center;
+             }
+     
+             .signIn-container h2 {
+                 margin-bottom: 20px;
+                 color: rgb(4, 79, 191);
+                 font-size: 32px;
+                 text-align: center;
+             }
+     
+             .signIn-container label {
+                 margin-bottom: 8px;
+                 font-weight: bold;
+                 color: #333;
+             }
+     
+             .signIn-container input[type="text"],
+             .signIn-container input[type="email"],
+             .signIn-container input[type="password"] {
+                 width: 100%;
+                 padding: 12px;
+                 margin-bottom: 20px;
+                 border: 1px solid #ddd;
+                 border-radius: 8px;
+                 font-size: 16px;
+             }
+     
+             .signIn-container input[type="submit"] {
+                 padding: 12px;
+                 width: 100%;
+                 background-color: rgb(4, 79, 191);
+                 color: white;
+                 border: none;
+                 border-radius: 8px;
+                 font-size: 18px;
+                 cursor: pointer;
+                 transition: background-color 0.3s ease;
+             }
+     
+             .signIn-container input[type="submit"]:hover {
+                 background-color: rgb(3, 66, 160);
+             }
+     
+             .signIn-container p {
+                 text-align: center;
+                 margin-top: 15px;
+                 color: #333;
+             }
+     
+             .signIn-container p a {
+                 color: rgb(4, 79, 191);
+                 text-decoration: none;
+             }
+     
+             .signIn-container p a:hover {
+                 text-decoration: underline;
+             }
+             form{
+  
+              background-color: transparent;
+             }
+            img{
+              width: 113%;
+              height: 100%;
+            }
+         </style>
+     </head>
+     
+     <body>
+     
+         <div class="container">
+             <!-- Image Section -->
+             <div class="image-container">
+              <img src="{% static 'Images/icon.jpg' %}" alt="logo" >
+             </div>
+     
+             <!-- Sign Up Form Section -->
+             <div class="signIn-container">
+                 <h2>Welcome to Friendspot🤗</h2>
+                 <form  method="POST">
+                  {%csrf_token%}
+                     <label for="name">Username </label>
+                     <input type="text" name="uname" placeholder="Enter your Username" required>
+
+                     <label for="password">Password</label>
+                     <input type="password" name="pwd" placeholder="Enter your password" required>
+     
+                     <input type="submit" value="Sign In">
+                 </form>
+                 <p>Don't have an account? <a href="/signup">SignUp here</a>.</p>
+             </div>
+         </div>
+     
+     </body>
+     
+     </html>
+     
+   

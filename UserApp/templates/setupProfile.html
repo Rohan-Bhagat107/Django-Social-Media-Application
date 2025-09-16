@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color:cadetblue;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <big><b>Set Your profile</b></big>
+        <form method="post" enctype="multipart/form-data">
+            {%csrf_token%}
+            <table>
+                <tr>
+                    <td>Username</td>
+                    <td><input type="text" name="uname" placeholder="{{request.session.uname}}" ></td>
+                </tr>
+                <tr>
+                    <td>Enter your first name</td>
+                    <td><input type="text" name="fname"></td>
+                </tr>
+                <tr>
+                    <td>Enter your last name</td>
+                    <td><input type="text" name="lname"></td>
+                </tr>
+                <tr>
+                    <td>Enter your birth date</td>
+                    <td><input type="date" name="dob"></td>
+                </tr>
+                <tr>
+                    <td>Enter your mobile number</td>
+                    <td><input type="number" name="mob"></td>
+                </tr>
+                <tr>
+                    <td>Enter your Bio here</td>
+                    <td><textarea name="bio" rows="3"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Select Profile</td>
+                <td><input type="file" name="image_url"/></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="submit" value="Set Profile">Set Profile</button></td>
+                </tr>
+            </table>
+        </form>
+    </center>
+    
+</body>
+</html>

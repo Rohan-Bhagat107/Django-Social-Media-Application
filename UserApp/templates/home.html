@@ -1,0 +1,616 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FriendSpot</title>
+    <link rel="icon" href="icon.jpg">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    box-sizing: border-box;
+}
+:root{
+    --body-color:#efefef;
+    --nav-color:#1876f2;
+    --bg-color:#fff;
+}
+.dark-theme{
+    --body-color:#0a0a0a;
+    --nav-color:#000;
+    --bg-color:#000;
+}
+
+
+body{
+    background: var(--body-color);
+    transition: background 0.3s;
+    background-color: darkslategray;
+    margin: 5px;
+
+}
+nav{
+    display: flex;
+   
+    align-items: center;
+    justify-content: space-between;
+    background: var(--nav-color);
+    padding: 5px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    
+}
+.logo{
+    width: 160px;
+    margin-right: 45px;
+}
+.nav-left, .nav-right{
+    display: flex;
+    align-items: center;
+}
+.nav-left ul li{
+    list-style: none;
+    display: inline-block;
+    padding-right: 30vh;
+    padding-left: 30px;
+    font-size: x-large;
+}
+.nav-left ul li i{
+    width: 28px;
+    margin: 0 15;
+}
+.nav-user-icon i{
+    width: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.nav-user-icon{
+    margin-left: 30px;
+}
+.search-box{
+    background: #efefef;
+    width: 350px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+.search-box i{
+    width: 18px;
+
+}
+.search-box input{
+    width: 100%;
+    background: transparent;
+    padding: 10px;
+    outline: none;
+    border: 0;
+    
+}
+.online{
+    position: relative;
+}
+
+.container{
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 5%;
+}
+
+.left-sidebar{
+    background: #cbdffa;
+    flex-basis: 25%;
+    position: sticky;
+    top: 70px;
+    align-self: flex-start;
+}
+.right-sidebar{
+    background: #cbdffa;
+    background: var(--bg-color);
+    flex-basis: 25%;
+    position: sticky;
+    top: 70px;
+    align-self: flex-start;
+    padding: 20px;
+    border-radius: 4px;
+    color: #626262;
+}
+
+.main-content{
+    background: #cbdffa;
+    flex-basis: 47%;
+    position: sticky;
+    top: 70px;
+    align-self: flex-start;
+}
+
+.imp-links a,.shorcut-links a{
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    color: #626262;
+    width: fit-content;
+}
+.imp-links a i{
+    width: 25px;
+    margin: 15px;
+}
+.imp-links {
+    border-bottom: 1px solid#ccc;
+}
+.sidebar-title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px;
+}
+.right-sidebar- h4{
+    font-weight: 600;
+    font-size: 16px;
+}
+.sidebar-title h4 a{
+    text-decoration: none;
+    color: #1876f3;
+    font-size: 15px;
+}
+.right-sidebar{
+    background-color: #9a9a9a;
+    color: black;
+    font-size: medium;
+    font-weight: 300;
+}
+.event
+{
+    display: flex;
+    font-size: 14px;
+    margin-bottom:20px ;
+}
+.left-event{
+    border-radius: 10px;
+    height: 65px;
+    width: 65px;
+    margin-right: 15px;
+    padding-top: 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.event p{
+    font-size: 12px;
+}
+.event a{
+    font-size: 12px;
+    text-decoration: none;
+    color: #1876f2;
+}
+.left-event span{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #1876f2;
+    color:#fff;
+    font-size: 10px;
+    padding: 4px 0;
+}
+.online-list{
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-direction: column;
+}
+
+.online-list .online img{
+    width: 40px;
+    border-radius: 50%;
+}
+.online-list .online{
+    width: 4px;
+    border-radius: 50px;
+    margin-right: 15px;
+}
+.story-gallary{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    
+}
+.story{
+    flex-basis: 18%;
+    padding-top: 32%;
+    position: relative;
+    background-image: linear-gradient(transparent,rgba(0,0,0,0.5)) url('{% static "Images/profile.png" %}');
+    
+    background-size: cover;
+    border-radius: 10px;
+}
+.write-post-container{
+    width: 100%;
+    background: var(--bg-color);
+    border-radius: 6px;
+    padding: 20px;
+    color: #626262;
+}
+.user-profile{
+    display: flex;
+    align-items: center;
+}
+.user-profile img{
+    width: 45px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.user-profile p{
+    margin-bottom: -5px;
+    font-weight: 500;
+    color: #626262;
+}
+.user-profile  small{
+    font-size: 12px;
+}
+
+.post-input-container{
+    padding-left: 55px;
+    padding-top: 20px;
+
+}
+.post-input-container textarea{
+    width: 100%;
+    border: 0;
+    outline: 0;
+    border-bottom: 1px solid #ccc;
+} 
+.add-post-link{
+    display: flex;
+    margin-top:10px ;
+}
+.add-post-link a{
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    color: #626262;
+    margin-right: 30px;
+    font-size: 13px
+}
+.post-container{
+    width: 100%;
+    /* background-color: var(--bg-color); */
+    background-color: black;
+    border-radius: 6px;
+    padding: 20px;
+    color: #626262;
+    margin: 20px;
+}
+.user-profile span{
+    font-size: 13px;
+    color: #9a9a9a;
+}
+.post-caption{
+    color: #9a9a9a;
+    margin: 15px 0;
+    font-size: 15px;
+
+}
+ .post-img{
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 5;
+ }
+.post-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.activity-icons div img{
+    width: 18px;
+    margin-right: 10px;
+
+}
+.activity-icons div {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 30px;
+
+}
+.footer{
+    text-align: center;
+    color: #9a9a9a;
+    padding: 10px 0 20px;
+    font-size: 13px;
+}
+.settings-menu{
+    position: absolute;
+    width: 90%;
+    max-width: 350px;
+    height: 380px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    overflow: hidden;
+    top: 108%;
+    right: 5%;
+    max-height: 0;
+    transition: max-height 0.3s;
+}
+.settings-menu-height{
+    max-height: 450px;
+}
+.user-profile a{
+    font-size: 12px;
+    color: #1876f2;
+    text-decoration: none;
+}
+.settings-menu-inner{
+    padding: 20px;
+
+}
+.settings-menu hr{
+    border: 0;
+    height: 1px;
+    background: #9a9a9a;
+    margin: 15px 0;
+}
+
+.settings-links{
+    margin: 15px 0;
+
+}
+#dark-btn{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #ccc;
+    width: 45px;
+    border-radius: 15px;
+    padding: 2px 3px;
+    cursor: pointer;
+    display: flex;
+    transition: padding-left 0.5s,background 0.5s;
+
+}
+
+#dark-btn span{
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    display: inline-block;
+
+}
+#dark-btn.dark-btn-on{
+    padding-left: 23px;
+    background: #000;
+
+}
+.left-sidebar img{
+    height: 150px;
+    width: 200px;
+    border-radius: 50%;
+    margin-left: 70px;
+    display: flex;
+    flex-direction: column;
+    
+}
+.left-sidebar big b{
+    margin-left: 30%;
+}
+table{
+    margin-left: 20%;
+   
+}
+p b{
+    color:black;
+}
+p{
+    margin-left: 38%;
+}
+.left-sidebar{
+    background-color:#9a9a9a;
+    border-radius: 10%;
+}
+.footer{
+    margin-left: 0;
+    margin-right: 30%;
+}
+.horizontal_line{
+    height: 1px;
+    width: 463%;
+    background-color: white;
+}
+    </style>
+</head
+<body>
+    <nav>
+        <div class="nav-left">
+            <i class="fa-brands fa-instagram">FriendSpot</i>
+            <ul>
+                <li><a href="/home"><i class="fa-solid fa-house"></i></a></li>
+                <li><a href="#"><i class="fa-regular fa-bell"></i></a></li>
+                <li><a href="#"><i class="fa-solid fa-envelope"></i></a></li>
+            
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <a href="/myprofile"><div class="nav-user-icon online" onclick="settingsMenu()">
+                <i class="fa-solid fa-user"></i></a>
+                <a href="/signOut"><i class="fa-solid fa-right-from-bracket">Log out</i></a>
+            </div>
+
+        </div>
+        <!--        Settings Menu       -->
+        <div class="settings-menu">
+            <div id="dark-btn" class="dark-btn-on">
+                <span></span>
+            </div>
+            <div class="settings-menu-inner">
+                <div class="user-profile">
+                    <img src="#">
+                    <div>
+                        <p>Username1</p>
+                        <a href="#"><i class="fa-regular fa-user"></i>My Profile</a>
+                        
+                    </div>
+                </div>
+                <hr>
+    
+                <div class="user-profile">
+                    <img src="#">
+                    <div>
+                        <p>Give feedback</p>
+                        <a href="#">Help us to improve</a>
+                    </div>
+
+            </div>
+            <hr>
+            <div class="settings-links">
+                <a href="#"><i class="fa-solid fa-gear">Settings</i></a><hr>
+                
+                <a href="#"><i class="fa-regular fa-moon">Theme</i></a><hr>
+                <a href="#"><i class="fa-solid fa-right-from-bracket">Log out</i></a><hr>
+                
+            </div>
+            
+            </div>
+        </div>
+    </nav>
+{%block content%}
+    <div class="container">
+        <!--          Left Sidebar      -->
+        <div class="left-sidebar">
+            <div class="imp-links">
+                <big><b>{{profile.username}}</b></big>
+                <img src="{{profile.profile_img.url}}" class="rounded" alt="Cinque Terre">
+                <table>
+                    <tr>
+                        <td>{{profile.total_friends}}</td>
+                        <td>{{profile.following}}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <pre><b>Friends :{{friends_count}}                </b></pre>
+                        </td>
+                        
+                    </tr>
+                
+                </table>
+                
+                    <p><b>Bio</b></p>
+                    <p>{{profile.bio}}</p>
+            </div>
+            
+        </div>
+        <!--          main content      -->
+        <div class="main-content">
+
+            <div class="write-post-container">
+                <div class="user-profile">
+                    <img src="{{profile.profile_img.url}}">
+                    <div>
+                        <p>{{profile.username}}</p>
+                        
+                    </div>
+                </div>
+                <div class="post-input-container">
+                    <textarea rows="3" placeholder="What's on your mind {{profile.username}}" name="text_post"></textarea>
+                    <a href="/text_post"><button type="submit" value="Post">Post</button></a>
+                    <div class="add-post-links"><a href="#"><img src="#" ><i class="fa-solid fa-video"></i>Live Video</a>
+                        <a href="/addpost"><img src="#" ><i class="fa-solid fa-image"></i>Photo/Video</a>
+                        <a href="#"><img src="#" ><i class="fa-solid fa-face-smile"></i>Feelig/Activity</a></div>
+                </div>
+            </div>
+            <div class="post-container">
+                {%for post in posts%}
+                <form  method="post" id="myform{{post.id}}"></form>
+                <div class="post-row">
+                    <div class="user-profile">
+                        <div style="height: 70px;  border-radius: 50%; margin: 0;">
+                        <img src="{{profile.profile_img.url}}">
+                    </div>
+                        <div>
+                            <p>{{post.username}}</p>
+                            <!-- <span>{{post.created_at}}</span> -->
+                            
+                        </div>
+                </div>
+                <a href="#"><i class="bi bi-trash"></i></a>
+                </div>
+                
+                <!-- <i class="fa-solid fa-ellipsis-vertical"></i> -->
+                <p class="post-caption">
+                    {{post.caption}}
+                </p>
+                <img src="{{post.post_img.url}}" class="post-img"  >
+                <div class="post-row">
+                    
+                    <div class="activity-icons">
+                        
+                        <p>{{post.like_count}}</p>
+                
+                        <div><a href="/comment/{{post.id}}"><i class="fa-regular fa-comment"></i></a></div>
+                        <div><a href="/like/{{post.id}}"><i class="fa-regular fa-heart"></i></a></div>
+                        <!-- <div><a href="#"><i class="fa-regular fa-paper-plane"></i></a></div> -->
+                         <div>
+
+                         </div>
+                         <div class="horizontal_line"></div>
+                    </div>
+                   
+                    <!-- like_count -->
+                    
+                    
+                    
+                </div>
+                
+                {%endfor%}
+                
+            </div>
+            
+            
+
+
+
+        </div>
+        <!--          Right Sidebar      -->
+        <div class="right-sidebar">
+        
+            <div class="sidebar-title">
+                <h4>Sugeestions</h4>
+                
+            </div> 
+            <div class="online-list">
+                
+                {%for one in non_friends%}
+                <a href="/viewfriend/{{one.id}}"><p>@{{one.username}}</p></a>
+                
+                <p><a href="/notification/{{one.id}}"><button>Follow</button></a></p>
+                <div class="online">
+                    <img src="{{one.MyProfile.profile_img.url}}">
+                </div>
+
+                {%endfor%}
+
+            </div>
+        </div>
+        
+        {%endblock%}
+    </div>
+    
+    <div class="footer">
+        <p>Copyright 2024</p>
+    </div>
+    <script src="home_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{%extends "home.html"%}
+{%load static%}
+{%block content%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .profile-header {
+            background-color: #4CAF50;
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-container {
+            margin: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .profile-info p {
+            color: #777;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+
+        .profile-details {
+            margin-top: 20px;
+            
+        }
+
+        .profile-details h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .profile-details p {
+            font-size: 16px;
+            color: #555;
+            
+        }
+
+        .profile-buttons {
+            text-align: center;
+            margin-top: 20px;
+            padding-left: 4%;
+            
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .post-container {
+            margin-top: 40px;
+        }
+
+        .post {
+            background-color: white;
+            padding: 35px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            margin-left: 15px;
+            width: 30%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .post h4 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .post p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .post .timestamp {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        .post img{
+            margin-left: 10px;
+        }
+        
+        ul {
+            list-style-type: none; /* Remove bullets */
+            padding-left: 0; /* Remove default padding */
+        }
+        .bio{
+            width: 45%;
+            
+           
+            width: 20vh;
+            margin-left: 44%;
+            text-align: center;
+            
+        }
+        .zero_posts{
+            margin-right: 50%;
+            font-size: medium;
+            
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Profile Header -->
+    <div class="profile-header" >
+        <h1>{{friend_info.username.username}}</h1>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="profile-container" >
+        <div class="profile-info" >
+            <!-- Profile Picture -->
+            <img src="{% if friend_info.profile_img.url %}{{friend_info.profile_img.url}}{% else %}/static/default_profile.png{% endif %}" alt="Profile Picture" class="profile-picture">
+            <ul class="flex-menu">
+                <li>posts :<strong>{{posts_count}}</strong> </li>
+                <li>Friends :<strong>{{friends_count}}</strong></li>
+                <!-- <li><strong>{{profile.following}}</strong> following</li> -->
+            </ul>
+            <!-- User Information -->
+        </div>
+        
+
+        <!-- Bio Section -->
+        <div class="profile-details" style="margin-left: 50%;">
+            <h3>Bio</h3>
+        </div>
+        <div class="bio"><p>{{friend_info.bio}}</p></div>
+
+        <!-- Edit Profile and Other Actions -->
+        <div class="profile-buttons" style="display: flex; flex-direction: row
+        ; margin-left: 43%;">
+            
+            <a href="/notification/{{one.id}}"></p>
+                <button type="button" id="increment1" class="btn btn-warning">Add Friend</button></a>
+        </div>
+    </div>
+
+    <!-- User Posts Section -->
+    <h2>Posts by <b>{{friend_info.username.username}}</b></h2>
+    <div class="profile-container post-container" style=" display: flex; flex-direction: row-reverse;">
+        
+
+        {% if frinds_posts %}
+            {% for post in frinds_posts %}
+                <div class="post">
+                    <p style="margin-left: 10%;">{{post.caption}}</p>
+                    <img src="{{post.post_img.url}}" alt="post" style=" height: 200px;width: 200px;">
+                    
+                    
+                </div>
+            {% endfor %}
+        {% else %}
+                <div class="zero_posts">           
+                     <p>No posts available.</p>
+                </div>
+        {% endif %}
+    </div>
+</body>
+{%endblock%}
+
+</html>

@@ -1,0 +1,147 @@
+{%extends "home.html"%}
+{%load static%}
+{%block content%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+        body {
+        background:#eee;
+    }
+
+    html,
+    body,
+    .view {
+        height:100%;
+    }
+
+    .navbar-brand {
+        color:#fff !important;
+    }
+
+    .profile-photo {
+        width:48px;
+        height:auto;
+    }
+
+    .flex-menu {
+        display:flex;
+    }
+
+    .flex-menu li:not(:last-child) {
+        margin-right:40px;
+    }
+    img{
+        height: 200px;
+        width: 200px;
+    }
+    .container .post_row{
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    #profile{
+        background-color:#9a9a9a;
+        align-items: center;
+        width: 25%;
+        display: flex;
+        flex-direction: column;
+    }
+    img{
+        border-radius: 30%;
+    }
+    #profile img{
+        margin-left: 10%;
+        margin-top: 20px;    }
+    button{
+        color: cadetblue;
+    }
+    button:hover{
+        color:darkcyan;
+    }
+    
+    #my_bio{
+        height: auto;
+        width: 50%;
+        text-align: center;
+    }
+    .row{
+        display: flex;
+        flex-direction: row;
+    }
+    
+    </style>
+</head>
+<main>
+    <div class="container">
+        <div class="row m-b-r m-t-3" id="profile">
+            <div class="col-md-2 offset-md-1" >
+                <img src="{{profile.profile_img.url}}" alt="" class="img-circle img-fluid" >
+                <a href="/changeProfile"><button type="button" class="btn btn-danger form-control" value="edit" name="action"><span class="glyphicon glyphicon-pencil">Edit</span></button></a>
+
+                
+            </div>
+            <div class="col-md-9 p-t-2">
+                <center><h2 class="h2-responsive">{{profile.username}}
+                    
+                    
+    </center>
+                
+                <ul class="flex-menu">
+                    <li><strong>41</strong> posts</li>
+                    <li><strong>{{profile.followers}}</strong> followers</li>
+                    <li><strong>{{profile.following}}</strong> following</li>
+                </ul>
+            </div>
+
+            <center>
+                <div id="my_bio">
+                    <p><b>Bio</b></p>
+                    <p>{{profile.bio}} 
+                        <a href="/addpost"></p><br>
+                            <button type="button" id="increment1" class="btn btn-warning">+Add New Post</button></a>
+
+                </div>
+            </center>         
+        </div>
+
+       <div> <div class="row" >
+            
+            {%for post in posts%}
+            <div class="col-sm-12 col-md-6 col-lg-4" >
+                <div class="view overlay hm-black-light m-b-2">
+                    <img src="{{post.post_img.url}}" class="img-fluid " alt="" >
+                    <div class="mask flex-center">
+                        <ul class="flex-menu">
+                            <li><p class="white-text"><i class="fa fa-comment" aria-hidden="true"></i> {{post.Comments}}</p></li>
+                            <li><p class="white-text"><i class="fa fa-heart" aria-hidden="true"></i> {{post.Likes}}</i></p></li>
+                        </ul>
+                    </div>
+                </div>
+                {%endfor%}
+            </div>
+        </div></div>
+        
+    </div>
+</main>
+<!-- Outro -->
+<!-- <section id="outro">
+    <div class="container">
+        <div class="row text-xs-center p-t-1 p-b-4">
+            <div class="col-md-12">
+                <br>
+                <h3>Built with Material Design for Bootstrap</h3>
+                <br>
+                <p>Powerful and free Material Design UI KIT</p>
+                <p><strong>400+</strong> material UI elements, <strong>600+</strong> material icons, <strong>74</strong> CSS animations, SASS files, templates, tutorials and many more. </p>
+                <a target="_blank" href="https://mdbootstrap.com/material-design-for-bootstrap/" class="btn btn-primary btn-lg"><i class="fa fa-download left"></i> Free download</a>
+            </div>
+        </div>
+    </div>
+</section> -->
+{%endblock%}
+<!-- /.Outro -->
